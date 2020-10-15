@@ -38,9 +38,16 @@ If you examine your machine learning software stack, you will notice that you sp
 * GPU-specific libraries for accelerated math and inter-GPU communication routines; and
 * GPU driver that needs to be aligned with the GPU compiler used to compile above GPU libraries.
 
+In the figure below, notice that even if you control for changes to your training code and the machine learning framework, there are lower-level changes that you may not account for, resulting in failed experiments.
+Ultimately, this costs you the most precious commodity of all— your time.
 
+![prasanna_f3_2020_03_11](https://user-images.githubusercontent.com/33078918/96177886-efa84400-0f04-11eb-88ba-12d4999e9b45.png)
 
+# Enter containers for machine learning development
 
+What you should and shouldn’t include in your machine learning development container:
+1. **Only the machine learning frameworks and dependencies**: This is the cleanest approach. Every collaborator gets the same copy of the same execution environment. They can clone their training scripts into the container at runtime or mount a volume that contains the training code.
+2. **Machine learning frameworks, dependencies, and training code**: This approach is preferred when scaling workloads on a cluster. You get a single executable unit of machine learning software that can be scaled on a cluster. Depending on how you structure your training code, you could allow your scripts to execute variations of training to run hyperparameter search experiments.
 
 
 
