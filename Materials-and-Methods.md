@@ -26,3 +26,10 @@ A challenge with machine learning development environments is that they rely on 
 Another software requirement is the use of both Linux or Windows, but Linux is strongly recommended for performance and compatibility reasons.
 
 # Solution Design
+
+Our solution consists of developing an application that is connected to the ITBA Titan GPU, where the StyleGAN environment is set and the training of the network and generation of results can be obtained from the laboratory. 
+The following architecture illustrates how the application flow works:
+
+![PF_Flow](https://user-images.githubusercontent.com/33078918/100287318-2d13de80-2f53-11eb-8a71-ada28c9d44ee.png)
+
+
