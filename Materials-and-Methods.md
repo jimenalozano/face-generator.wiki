@@ -38,4 +38,5 @@ With the network already trained, now we can get the results the laboratory need
 * Get one or more images. Without any filter.
 * Add noise to a specific set of images. Many features can be changed by adding noise, i.e. pose, face shape and hair style.
 * Given two images from the output dataset and a degree of transition, a slow/medium/fast transition can be generated between the faces, a set of faces that have very similar features to each other is generated as output, to generate the transition between them.
+
 All these functionalities can be repeated as many times as the user wants, given a trained network. 
