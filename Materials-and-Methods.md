@@ -5,6 +5,7 @@ The project consists of training a StyleGAN network with a given dataset, then n
 ## Hardware
 
 For a machine learning development environment, one of the most important ingredient is a very powerful compute level: High-performance CPUs and GPUs to train models. Because StyleGAN is a project developed by NVIDIA, it can only work on NVIDIA GPUs. It is required that one or more high-end NVIDIA GPUs with at least 11GB of DRAM are used. StyleGAN recommends NVIDIA DGX-1 with 8 Tesla V100 GPUs. According to this research [https://www.chrisplaysgames.com/gadgets/2019/02/26/training-at-home-and-in-the-cloud/], comparing with other NVIDIA GPU models performance has resulted:
+
 ![GPUs-perf](https://user-images.githubusercontent.com/33078918/96173204-e798d600-0efd-11eb-8a78-9aed5392dd52.png)
 
 ## Software
