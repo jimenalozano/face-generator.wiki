@@ -19,6 +19,10 @@ Using an NVIDIA GPU is not the only requirement. GPU should also support:
 
 ## Software
 
-A challenge with machine learning development environments is that they rely on complex and continuously evolving open source machine learning frameworks and toolkits, and complex and continuously evolving hardware ecosystems. Both are positive qualities that we desire, but they pose short-term challenges.
+A challenge with machine learning development environments is that they rely on complex and continuously evolving open source machine learning frameworks and toolkits, and complex and continuously evolving hardware ecosystems. The frameworks and toolkits required for StyleGAN are:
+* 64-bit Python 3.6 installation. Anaconda3 is recommended, with numpy 1.14.3 or newer.
+* TensorFlow 1.10.0 or newer with GPU support.
+
+Another software requirement is the use of both Linux or Windows, but Linux is strongly recommended for performance and compatibility reasons.
 
 # Solution Design
