@@ -8,6 +8,17 @@ For a machine learning development environment, one of the most important ingred
 
 ![GPUs-perf](https://user-images.githubusercontent.com/33078918/96173204-e798d600-0efd-11eb-8a78-9aed5392dd52.png)
 
+The following table shows training times for a V100 GPU. At ITBA we have an NVIDIA Titan XP GPU, that has almost the same number of CUDA cores and other specs as the GTX 1080, so training time is expected to be 2.29x as follows: 
+
+![readme](https://user-images.githubusercontent.com/33078918/96173088-ba4c2800-0efd-11eb-976f-fe517b83031c.png)
+
+Using an NVIDIA GPU is not the only requirement. GPU should also support:
+* NVIDIA driver 391.35 or newer, 
+* CUDA toolkit 9.0 or newer, 
+* cuDNN 7.3.1 or newer.
+
 ## Software
+
+A challenge with machine learning development environments is that they rely on complex and continuously evolving open source machine learning frameworks and toolkits, and complex and continuously evolving hardware ecosystems. Both are positive qualities that we desire, but they pose short-term challenges.
 
 # Solution Design
