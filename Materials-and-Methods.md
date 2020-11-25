@@ -32,4 +32,10 @@ The following architecture illustrates how the application flow works:
 
 ![PF_Flow](https://user-images.githubusercontent.com/33078918/100287318-2d13de80-2f53-11eb-8a71-ada28c9d44ee.png)
 
+Initially, the user will be at the laboratory. The interface will ask if the user wishes to train the network with a specific set of images, or if they wish to use the pre trained network (assuming they already trained the newtork in a previous occasion), or use the default pre trained networks that StyleGAN has in their configurations. 
 
+With the network already trained, now we can get the results the laboratory needs. To take full advantage of StyleGAN, the user can select and modify the images and faces they wish to get from the generated set of images the network can yield. Thus, the user will be able to choose from a different set of functionalities before obtaining the final results:
+* Get one or more images. Without any filter.
+* Add noise to a specific set of images. Many features can be changed by adding noise, i.e. pose, face shape and hair style.
+* Given two images from the output dataset and a degree of transition, a slow/medium/fast transition can be generated between the faces, a set of faces that have very similar features to each other is generated as output, to generate the transition between them.
+All these functionalities can be repeated as many times as the user wants, given a trained network. 
