@@ -24,7 +24,13 @@ These were the steps followed for a correct machine learning environment set up:
 3. Tensorflow-gpu 1.14 installation in virtual environment. (Tensorflow 1.14 did not seem to recognize GPU device)
 4. CUDA 10.0 toolkit in Titan, from [NVIDIA](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal) 
 Here we encountered an issue, as CUDA 11.2 was previously installed, and tensorflow could not recognize the GPU device. 
-The steps followed to solve conflicts were:
+The steps followed to solve conflicts were found on [Stackoverflow](https://stackoverflow.com/questions/55224016/importerror-libcublas-so-10-0-cannot-open-shared-object-file-no-such-file-or):
 * `sudo cp -P cuda/targets/ppc64le-linux/include/cudnn.h /usr/local/cuda-10.0/include/`
 * `sudo cp -P cuda/targets/ppc64le-linux/lib/libcudnn* /usr/local/cuda-10.0/lib64/`
 * `sudo chmod a+r /usr/local/cuda-10.0/lib64/libcudnn*`
+And modifying the .bashrc file:
+* `export PATH=/usr/local/cuda-10.0/bin${PATH:+:${PATH}}`
+* `export LD_LIBRARY_PATH=/usr/local/cuda-10.0/lib64:$LD_LIBRARY_PATH`
+And adding these lines to the .bashrc file, according to this [Github issue](https://github.com/tensorflow/tensorflow/issues/20271):
+* `export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}`
+* `export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH`
