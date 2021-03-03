@@ -28,9 +28,19 @@ The steps followed to solve conflicts were found on [Stackoverflow](https://stac
 * `sudo cp -P cuda/targets/ppc64le-linux/include/cudnn.h /usr/local/cuda-10.0/include/`
 * `sudo cp -P cuda/targets/ppc64le-linux/lib/libcudnn* /usr/local/cuda-10.0/lib64/`
 * `sudo chmod a+r /usr/local/cuda-10.0/lib64/libcudnn*`
+
 And modifying the .bashrc file:
 * `export PATH=/usr/local/cuda-10.0/bin${PATH:+:${PATH}}`
 * `export LD_LIBRARY_PATH=/usr/local/cuda-10.0/lib64:$LD_LIBRARY_PATH`
+
 And adding these lines to the .bashrc file, according to this [Github issue](https://github.com/tensorflow/tensorflow/issues/20271):
 * `export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}`
 * `export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH`
+
+The conflict was still there, and this answer from [Stackoverflow](https://stackoverflow.com/questions/49656725/importerror-libcudnn-so-7-cannot-open-shared-object-file-no-such-file-or-dire/61563579#61563579) helped to finally solve it:
+* `sudo rm /usr/local/cuda/lib64/libcudnn.so`
+* `sudo rm /usr/local/cuda/lib64/libcudnn.so.7`
+* `cd /usr/local/cuda/lib64/`
+* `sudo ln -s libcudnn.so.7.6.5 libcudnn.so.7`
+* `sudo ln -s libcudnn.so.7 libcudnn.so`
+* `sudo ldconfig -v`
