@@ -12,8 +12,19 @@
 # Hardware availability
 Because this is a university project, ITBA provided us an NVIDIA Titan Xp GPU to set up the Face Generator. This seems the best choice, being Docker the second choice considered, as maintainability of the project is one of the top attributes we look at. We expect to have an easy and straight forward access to the generator in order to correct errors, and improve functionalities, while maintaining the functionalities and the precision of the results of the generator to the best possible quality. 
 One of the first things we tried to do when we had access to the server, was running the test_nvcc.cu with NVCC:
+
 `nvcc test_nvcc.cu -o test_nvcc -run`
 
+CPU passed the test, but a GPU compatibility error was returned from CUDA: "non supported HW". This meant the CUDA version required was not compatible with the one that was installed in the GPU. Before making any changes to a server that is being used by other students and professors, ITBA gave us a system image that had almost nothing installed on, so we could start from scratch. In this way, we could avoid any compatibility errors with previously installed hardware requirements or software libraries.
 
-
-To avoid possible compatibility errors with previously installed drivers and libraries while installing the requirements of stylegan2, ITBA gave us a new image 
+# Step by step
+These were the steps followed for a correct machine learning environment set up:
+1. Python 3.6 installation in virtual environment.
+2. Numpy 1.16 installation in virtual environment. (Higher versions showed warnings)
+3. Tensorflow-gpu 1.14 installation in virtual environment. (Tensorflow 1.14 did not seem to recognize GPU device)
+4. CUDA 10.0 toolkit in Titan, from [NVIDIA](https://developer.nvidia.com/cuda-10.0-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal) 
+> Here we encountered an issue, as CUDA 11.2 was previously installed, and tensorflow could not recognize the GPU device. 
+> The steps followed to solve conflicts were
+> `sudo cp -P cuda/targets/ppc64le-linux/include/cudnn.h /usr/local/cuda-10.0/include/
+sudo cp -P cuda/targets/ppc64le-linux/lib/libcudnn* /usr/local/cuda-10.0/lib64/
+sudo chmod a+r /usr/local/cuda-10.0/lib64/libcudnn*`
