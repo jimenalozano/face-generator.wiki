@@ -17,6 +17,8 @@ One of the first things we tried to do when we had access to the server, was run
 
 CPU passed the test, but a GPU compatibility error was returned from CUDA: "non supported HW". This meant the CUDA version required was not compatible with the one that was installed in the GPU. Before making any changes to a server that is being used by other students and professors, ITBA gave us a system image that had almost nothing installed on, so we could start from scratch. In this way, we could avoid any compatibility errors with previously installed hardware requirements or software libraries.
 
+As expected, when logging for the first time to the new server image, the NVCC command passed the test succesfully, and the following step by step was followed in order to start trying the stylegan2 generator. 
+
 # Step by step
 These were the steps followed for a correct machine learning environment set up:
 1. Python 3.6 installation in virtual environment.
@@ -45,3 +47,5 @@ The conflict was still there, and this answer from [Stackoverflow](https://stack
 * `sudo ln -s libcudnn.so.7.6.5 libcudnn.so.7`
 * `sudo ln -s libcudnn.so.7 libcudnn.so`
 * `sudo ldconfig -v`
+
+After all this steps were done, we were able to run the generator in stylegan2.
