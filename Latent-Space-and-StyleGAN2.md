@@ -93,5 +93,19 @@ images = Gs.run(seed, None, **Gs_kwargs)
 
 * Runtime performance can be fine-tuned via `structure='fixed'` and `dtype='float16'`. The former disables support for progressive growing, which is not needed for a fully-trained generator, and the latter performs all computation using half-precision floating point arithmetic.
 
+## Accessing sub-networks of the generator
+
+Look up `Gs.components.mapping` and `Gs.components.synthesis` to access individual sub-networks of the generator. Similar to `Gs`, the sub-networks are represented as independent instances of dnnlib.tflib.Network:
+
+```bash
+src_latents = np.stack(np.random.RandomState(seed).randn(Gs.input_shape[1]) for seed in src_seeds)
+src_dlatents = Gs.components.mapping.run(src_latents, None) # [seed, layer, component]
+src_images = Gs.components.synthesis.run(src_dlatents, randomize_noise=False, **synthesis_kwargs)
+```
+
+The above code is from generate_figures.py. It first transforms a batch of latent vectors into the intermediate W space using the mapping network and then turns these vectors into a batch of images using the synthesis network. The dlatents array stores a separate copy of the same w vector for each layer of the synthesis network to facilitate style mixing.
+
+The exact details of the generator are defined in training/networks_stylegan.py (see G_style, G_mapping, and G_synthesis).
+
 ## How to make changes to the latent vector in order to obtain small perceptual changes in the generated image
 
