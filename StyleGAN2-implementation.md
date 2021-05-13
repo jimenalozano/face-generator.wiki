@@ -1,5 +1,11 @@
 # Encoder
 
+## How to Use Interpolation and Vector Arithmetic to Explore the GAN Latent Space.
+
+![GANs](https://user-images.githubusercontent.com/33078918/118072678-b479d080-b380-11eb-8e68-16c2aa9409d4.png)
+
+The generative model in the GAN architecture learns to map points in the latent space to generated images. The latent space has no meaning other than the meaning applied to it via the generative model. Yet, the latent space has structure that can be explored, such as by interpolating between points and performing vector arithmetic between points in latent space which have meaningful and targeted effects on the generated images.
+
 ## Initiate TensorFlow session
 
 In order for pickle.load() to work, you will need to have the dnnlib source directory in your PYTHONPATH and a tf.Session set as default. The session can initialized by calling dnnlib.tflib.init_tf().
