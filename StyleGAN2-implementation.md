@@ -2,9 +2,12 @@
 
 ## Initiate TensorFlow session
 
+In order for pickle.load() to work, you will need to have the dnnlib source directory in your PYTHONPATH and a tf.Session set as default. The session can initialized by calling dnnlib.tflib.init_tf().
+
 `dnnlib.tflib.init_tf()`
 
 ## Loading the network
+
 The pre-trained networks are stored as standard pickle files on Google Drive. To load the StyleGAN2 for FFHQ dataset at 1024×1024 pre-trained network:
 
 `network_pkl = 'gdrive:networks/stylegan2-ffhq-config-f.pkl'`
@@ -14,6 +17,8 @@ The pre-trained networks are stored as standard pickle files on Google Drive. To
 _G = Instantaneous snapshot of the generator. Mainly useful for resuming a previous training run.
 _D = Instantaneous snapshot of the discriminator. Mainly useful for resuming a previous training run.
 Gs = Long-term average of the generator. Yields higher-quality results than the instantaneous snapshot.
+
+The above code downloads the file and unpickles it to yield 3 instances of dnnlib.tflib.Network. To generate images, you will typically want to use Gs – the other two networks are provided for completeness.
 
 ## How to make changes to the latent vector in order to obtain small perceptual changes in the generated image
 
