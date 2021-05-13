@@ -10,12 +10,15 @@ In order for pickle.load() to work, you will need to have the dnnlib source dire
 
 The pre-trained networks are stored as standard pickle files on Google Drive. To load the StyleGAN2 for FFHQ dataset at 1024×1024 pre-trained network:
 
-`network_pkl = 'gdrive:networks/stylegan2-ffhq-config-f.pkl'`
-
-`_G, _D, Gs = pretrained_networks.load_networks(network_pkl)`
+```bash
+network_pkl = 'gdrive:networks/stylegan2-ffhq-config-f.pkl'
+_G, _D, Gs = pretrained_networks.load_networks(network_pkl)
+```
 
 _G = Instantaneous snapshot of the generator. Mainly useful for resuming a previous training run.
+
 _D = Instantaneous snapshot of the discriminator. Mainly useful for resuming a previous training run.
+
 Gs = Long-term average of the generator. Yields higher-quality results than the instantaneous snapshot.
 
 The above code downloads the file and unpickles it to yield 3 instances of dnnlib.tflib.Network. To generate images, you will typically want to use Gs – the other two networks are provided for completeness.
