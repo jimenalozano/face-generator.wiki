@@ -107,5 +107,22 @@ The above code is from generate_figures.py. It first transforms a batch of laten
 
 The exact details of the generator are defined in training/networks_stylegan.py (see G_style, G_mapping, and G_synthesis).
 
+## Generating a series of images that show a transition between the two generated images
+
+```bash
+vector_size = Gs.input_shape[1:][0]
+seeds = expand_seed(seed_from, seed_to, vector_size)
+diff = seeds[1] - seeds[0]
+step = diff / steps
+current = seeds[0]
+for i in range(steps):
+    transition_seeds.append(current)
+    current = current + step
+for seed in transition_seed:
+    Gs.run(seed, None, **Gs_kwargs)
+```
+
+The above code shows how a transition between two images `seed_from` and `seed_to` can be achieved. Each seed represents
+
 ## How to make changes to the latent vector in order to obtain small perceptual changes in the generated image
 
