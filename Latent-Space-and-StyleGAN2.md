@@ -126,3 +126,29 @@ The above code shows how a transition between two images `seed_from` and `seed_t
 
 ## How to make changes to the latent vector in order to obtain small perceptual changes in the generated image
 
+Latent vectors (or directions) that represent changes to certain features in facial images were obtained for each of the following attributes:
+
+* Age
+* Beauty
+* Emotion: angry
+* Emotion: disgust
+* Emotion: easy
+* Emotion: fear
+* Emotion: happy
+* Emotion: sad
+* Emotion: surprise
+* Eyes open
+* Gender
+* Smile
+
+These attributes are represented as numpy files that contain the latent directions the latent vectors representing the facial images will change to when the following arithmetic operations are applied:
+
+1. The latent direction of the attribute is multiplied to a scalar value representing the intensity of the attribute that wants to be seen.
+2. The latent direction is added to the latent vector.
+
+```bash
+new_latent_vector = latent_vector.copy()
+new_latent_vector[0][:8] = (latent_vector[0] + intensity * direction)[:8]
+```
+
+The above code shows how the operation is done, with `latent_vector` being the latent vector of the encoded facial image, `direction` the attribute represented with another latent vector and `intensity` the scalar representing the intensity of the directional change.
