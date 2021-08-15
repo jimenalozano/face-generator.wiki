@@ -2,10 +2,18 @@
 
 < falta ! >
 
-# ITBA Dream Laboratory and the Innocence Project
+# ITBA's "Dream & Memories" Laboratory and the Innocence Project
 The Innocence Project highlights the discretion of the police for the illegitimate use of lethal force, the setting of cases and the judicial consent to incorporate such evidence as valid, resulting in unjust convictions of innocent people in a deficient judicial structure.
 
-One of the experiments that the ITBA Dream Laboratory is carrying out is to help the Innocence Project in correcting wrongful convictions. The Dream Laboratory experiments with faces to investigate how the memory of a crime victim is corrupted and manipulated when the recognition wheel is carried out and a person is incorrectly identified as the one who committed the crime.  This is why it would be helpful for the laboratory to have an interface where similar faces can be generated from an image bank, modifying some features.
+One of the experiments that the ITBA Dream Laboratory is carrying out is to help the Innocence Project in correcting wrongful convictions. The Dream Laboratory experiments with faces to investigate how the memory of a crime victim is corrupted and manipulated when the police lineup is carried out and a person is incorrectly identified as the one who committed the crime. Currently, the lab uses a very rustic algorithm to generate similar faces and experiment with them and false memories. However, this algorithm only generates a few faces, limiting the amount of faces to experiment with, and does not allow control over the features of a face and level of similarity between faces generated. This control would be ideal to understand how certain features and similarities affect the creation of false memories, and eventually understand how to prevent them in police lineups. 
+
+Nowadays, neuroscientists at the laboratory know for certain that false memories are very likely to take place when two faces have a very similar contour (face and hair shape), and it is the main goal on their experimentations to test this theory. Having an algorithm that allows them to generate very realistic facial images with a high resolution that have a level of similarity between them and also allows them to control facial features such as maintaining the contour of the facial images, would be a very powerful tool.
+
+This meant 3 main objectives:
+
+1. Generating artificial and realistic facial images.
+2. Obtaining similar but not equal facial images.
+3. Manipulating facial features of a generated image.
 
 < falta más info >
 
@@ -48,11 +56,21 @@ The second network, the Discriminator, will receive inputs that are images and i
 
 The generating network will want to generate faces as realistic as possible in such a way that the discriminator's confidence about what is real and what is not decreases. Ideally, the discriminator should return "I don't know" both when a user asks for real data or when he asks for generated data.
 
+# A Style-Based Generator Architecture for Generative Adversarial Networks
+
 An extension to the GAN architecture, Style-Based Generator Architecture for Generative Adversarial Networks, or StyleGAN, further worked on functionalities that were missing or needed to be improved in GAN:
 
 \begin{displayquote}
 "Yet the generators continue to operate as black boxes, and despite recent efforts, the understanding of various aspects of the image synthesis process, e.g., the origin of stochastic features, is still lacking. The properties of the latent space are also poorly understood, and the commonly demonstrated latent space interpolations provide no quantitative way to compare different generators against each other."
 \end{displayquote}
 
-# A Style-Based Generator Architecture for Generative Adversarial Networks
-Today, GANs come in a variety of forms: DCGAN, CycleGAN, SAGAN… Out of so many GANs to choose from, StyleGAN proposes great changes to the original architecture, it generates high resolution images and allows the experimentation of coarse features (pose, face shape) to fine details (hair color) to generate artificial faces. This is done using a mapping network: mapping points in the latent space to an intermediate latent space, where the generator can control the style at each point, and noise can be introduced as a source of variation to be displayed in the output images, this being what we will experiment with.
+Today, GANs come in a variety of forms: ProGAN, DCGAN, CycleGAN, SAGAN… Out of so many GANs to choose from, StyleGAN proposes great changes to the original architecture, it generates high resolution images and allows the experimentation of coarse features (pose, face shape) to fine details (hair color) to generate artificial faces. This is done using a mapping network: mapping points in the latent space to an intermediate latent space, where the generator can control the style at each point, and noise can be introduced as a source of variation to be displayed in the output images, this being what we will experiment with.
+
+## Mapping network
+
+As mentioned before, this is the key variation in the GAN architecture introduced by StyleGAN. 
+
+![image](https://user-images.githubusercontent.com/33078918/129493753-5f2a1559-13bf-44f7-b9d1-755b4b8335b8.png)
+
+
+
