@@ -94,4 +94,20 @@ The synthesis network works like a decoder: it converts the information obtained
 
 ![image](https://user-images.githubusercontent.com/33078918/129616508-654fc831-5b7c-46e6-8674-f3894c138508.png)
 
+## Noise
 
+At each resolution level of the synthesis network another variation takes place in the architecture:
+
+![image](https://user-images.githubusercontent.com/33078918/129626425-4c6964ef-8315-4a50-bce7-1e7010f86eb3.png)
+
+Noise is added in a similar way to the AdaIN process: each channel is added noise before the AdaIN transformation takes place. This is meant to change in a small scale (and at the resolution level it takes place) the visual representation obtained from the synthesis network. This noise inputs are stochastic latent variables that are visual details (and stochastic variations) on a facial image such as freckles, wrinkles, specific hair direction, which at a great resolution can be identified and helps to generate a more realistic output. These are single-channel images consisting of uncorrelated Gaussian noise, and the network feeds a dedicated noise image to each layer of the synthesis network. The noise image is broadcasted to all feature maps using learned per-feature scaling factors and then added to the output of the corresponding convolution. 
+
+An example of a stochastic variable like hair placement can be seen below:
+
+![image](https://user-images.githubusercontent.com/33078918/129628897-b91aa8b4-d8c4-4577-9802-5baeb47109e3.png)
+
+## Style mixing
+
+StyleGAN employs mixing regularization to decorrelate neighboring styles and enables more finegrained control over the generated imagery. During training, a number of images are trained using two latent codes instead of one. When training such images, and at a randomly selected point in the synthesis network, the generator will start using one latent code and then switches to the other one. This operation is know as style mixing. This regularization technique prevents the network from assuming that adjacent styles are correlated.
+
+As a result, multiple images can be combined in a coherent way. Combining two images i1 and i2, the result takes some features from i1 and the rest of the features from i2. 
