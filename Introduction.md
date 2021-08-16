@@ -88,7 +88,7 @@ This is the key variation in the GAN architecture introduced by StyleGAN. The ma
 
 ## Synthesis network
 
-![image](https://user-images.githubusercontent.com/33078918/129593569-2ac03aac-29af-4b43-b0e4-5d7355a27542.png)
+![image](https://user-images.githubusercontent.com/33078918/129618044-70102097-035c-441c-9d10-421a98364c50.png)
 
 The synthesis network works like a decoder: it converts the information obtained from the mapping network to the generated image, this being the actual output of the Generator network. At the above image 
 
