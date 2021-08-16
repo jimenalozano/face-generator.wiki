@@ -86,3 +86,14 @@ The ability to control visual features is very difficult in any GAN architecture
 
 This is the key variation in the GAN architecture introduced by StyleGAN. The mapping network maps points in the latent space (input) to another latent space (output), which have the same size, the generator uses to control style at each resolution layer. It encodes the input vector into an intermediate vector whose different elements control different visual features. While a traditional generator feeds the latent code though the input layer only, StyleGAN first maps the input to an intermediate latent space W, which then controls the generator through adaptive instance normalization (AdaIN) at each convolution layer.
 
+## Synthesis network
+
+![image](https://user-images.githubusercontent.com/33078918/129593569-2ac03aac-29af-4b43-b0e4-5d7355a27542.png)
+
+The synthesis network works like a decoder: it converts the information obtained from the mapping network to the generated image, this being the actual output of the Generator network. At the above image 
+
+![image](https://user-images.githubusercontent.com/33078918/129616508-654fc831-5b7c-46e6-8674-f3894c138508.png)
+
+The AdaIN module is used in each resolution layer to define the visual representation of the features from the mapping network. It is a normalization method that aligns the mean and variance of the content features with those of the style features. 
+
+
