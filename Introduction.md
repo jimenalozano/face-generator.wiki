@@ -58,7 +58,7 @@ The generating network will want to generate faces as realistic as possible in s
 
 ## ProGANs
 
-Although GANs seem to be a very fine design, the first implementations had the same problem: it took too long to train both networks in order to obtain realistic results. One of the first and many implementations of GANs, ProGANs, introduced a key innovation to make this easier: progressive training - training the generator and the discriminator with a very low-resolution image (4×4) and adding a higher resolution layer every time (being 1024x1024 the last layer). This meant lower training time for lower resolutions, and using the lower-resolutions training in higher-resolutions training too. Overall, training time decreased significantly, and high resolutions results were achieved.
+Although GANs seem to be a very fine design, the first implementations had the same problem: it took too long to train both networks in order to obtain realistic results. One of the first and many implementations of GANs, ProGANs, introduced a key innovation to make this easier: progressive training - training the generator with a very low-resolution image (4×4) and adding a higher resolution layer every time (being 1024x1024 the last layer). Initially learning a simple problem before progressing to learning more complex problems. This meant lower training time for lower resolutions, and using the lower-resolutions training in higher-resolutions training too. Overall, training time decreased significantly, and high resolutions results were achieved.
 
 Although progressive training meant deconstructing the GAN architecture and train multiple times by layers, this architecture was only used to speed up training. Authors of StyleGAN (Style-Based Generator Architecture for Generative Adversarial Networks) saw this innovation and further used it to explore the latent space en each layer. As said by StyleGAN authors:
 
@@ -78,13 +78,13 @@ The properties introduced by StyleGAN are the following:
 
 ## Mapping network
 
-The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values (latent vector) will be mapped to that feature. StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
+![image](https://user-images.githubusercontent.com/33078918/129493753-5f2a1559-13bf-44f7-b9d1-755b4b8335b8.png)
+
+The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. The traditional GAN doesn’t allow for control over finer styling of the image because it follows its own distribution. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values will be mapped to that feature. The only control a user has over the visual features it is changing the input value (latent vector z, as seen in the image above) and obtaining a different generated image. StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
 
 ![image](https://user-images.githubusercontent.com/33078918/129505229-6a96b8cf-ebbb-4fc6-8b2f-bb05f0b7db7e.png)
 
-![image](https://user-images.githubusercontent.com/33078918/129493753-5f2a1559-13bf-44f7-b9d1-755b4b8335b8.png)
-
-This is the key variation in the GAN architecture introduced by StyleGAN. The mapping network maps points in the latent space (input) to another latent space (output), which have the same size, the generator uses to control style at each resolution layer. It encodes the input vector into an intermediate vector whose different elements control different visual features. While a traditional generator feeds the latent code though the input layer only, StyleGAN first maps the input to an intermediate latent space W, which then controls the generator through adaptive instance normalization (AdaIN) at each convolution layer.
+This is the key variation in the GAN architecture introduced by StyleGAN. The mapping network maps points in the latent space (input) to another latent space (output), which have the same size, the generator uses to control style at each resolution layer. It encodes the input vector into an intermediate vector whose different elements control different visual features. While a traditional generator feeds the latent code though the input layer only, StyleGAN first maps the input to an intermediate latent space W, which then controls the generator through adaptive instance normalization (AdaIN) at each convolution layer of the synthesis network.
 
 ## Synthesis network
 
