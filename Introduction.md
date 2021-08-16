@@ -78,7 +78,7 @@ The properties introduced by StyleGAN are the following:
 
 ## Mapping network
 
-![image](https://user-images.githubusercontent.com/33078918/129493753-5f2a1559-13bf-44f7-b9d1-755b4b8335b8.png)
+![image](https://user-images.githubusercontent.com/33078918/129618044-70102097-035c-441c-9d10-421a98364c50.png)
 
 The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. The traditional GAN doesn’t allow for control over finer styling of the image because it follows its own distribution. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values will be mapped to that feature. The only control a user has over the visual features it is changing the input value (latent vector z, as seen in the image above) and obtaining a different generated image. StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
 
@@ -88,7 +88,7 @@ This is the key variation in the GAN architecture introduced by StyleGAN. The ma
 
 ## Synthesis network
 
-![image](https://user-images.githubusercontent.com/33078918/129618044-70102097-035c-441c-9d10-421a98364c50.png)
+![image](https://user-images.githubusercontent.com/33078918/129593569-2ac03aac-29af-4b43-b0e4-5d7355a27542.png)
 
 The synthesis network works like a decoder: it converts the information obtained from the mapping network to the generated image, this being the actual output of the Generator network. At the above image 
 
