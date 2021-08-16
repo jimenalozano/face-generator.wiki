@@ -1,4 +1,4 @@
-# Use of General Adversarial Networks for the creation and manipulation of facial images in the context of studying false memories and its effects on wrongful conviction cases
+# Use of Generative Adversarial Networks for the creation and manipulation of facial images in the context of studying false memories and its effects on wrongful conviction cases
 
 While GAN images became more realistic over time, one of their main challenges is controlling their output, i.e. changing specific features such as pose, face shape and hair style in an image of a face. Style-Based Generator Architecture for GANs (StyleGAN), presents a novel model which addresses this challenge. StyleGAN yields state-of-the-art results in the generation of images.
 
