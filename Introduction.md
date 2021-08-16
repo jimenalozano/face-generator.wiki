@@ -11,7 +11,7 @@ Nowadays, neuroscientists at the laboratory know for certain that false memories
 
 This meant 3 main objectives:
 
-1. Generating artificial and realistic facial images.
+1. Generating artificial, realistic and high-quality facial images.
 2. Obtaining similar but not equal facial images.
 3. Manipulating facial features of a generated image.
 
@@ -41,7 +41,7 @@ When designing functions or algorithms for learning functions, our goal is usual
 
 The data is compressed in machine learning to obtain important information about the characteristics of the data. As the model "learns," it simply learns features on each layer (edges, angles, etc.) and associates a combination of features to a specific output. But every time the model learns through a data point, the dimensionality of the image decreases first before finally increasing. Whenever we graph points or think of points in latent space, we can imagine them as coordinates in space where points that are "similar" are closer together on the graph. But what makes two faces "more similar"? A face has distinguishable characteristics (ie, skin color, eye shape, space between eyebrows). All of these can be learned by our models learning patterns in edges, angles, etc. Thus, as dimensionality is reduced, "foreign" information that is distinct from each image (i.e. image background) is "removed" from our representation of latent space, since only the most important characteristics of each image are stored in latent space representations.
 
-# GAN
+# GANs
 Generative Adversarial Networks (GAN) are a relatively new concept in Machine Learning, introduced for the first time in 2014 by Ian Goodfellow and his colleagues. Their goal is to synthesize artificial samples, such as images, that are indistinguishable from authentic images. GANs are very effective at the generation of large resolution and high quality images, which is our goal for this project, using face images as the input dataset. 
 
 ![image](https://user-images.githubusercontent.com/33078918/129224486-4aff23b2-7061-41b2-973d-0c61241cbbc0.png)
@@ -56,21 +56,33 @@ The second network, the Discriminator, will receive inputs that are images and i
 
 The generating network will want to generate faces as realistic as possible in such a way that the discriminator's confidence about what is real and what is not decreases. Ideally, the discriminator should return "I don't know" both when a user asks for real data or when he asks for generated data.
 
+## ProGANs
+
+Although GANs seem to be a very fine design, the first implementations had the same problem: it took too long to train both networks in order to obtain realistic results. One of the first and many implementations of GANs, ProGANs, introduced a key innovation to make this easier: progressive training - training the generator and the discriminator with a very low-resolution image (4×4) and adding a higher resolution layer every time (being 1024x1024 the last layer). This meant lower training time for lower resolutions, and using the lower-resolutions training in higher-resolutions training too. Overall, training time decreased significantly, and high resolutions results were achieved.
+
+Although progressive training meant deconstructing the GAN architecture and train multiple times by layers, this architecture was only used to speed up training. Authors of StyleGAN (Style-Based Generator Architecture for Generative Adversarial Networks) saw this innovation and further used it to explore the latent space en each layer. As said by StyleGAN authors:
+
+"Yet the generators continue to operate as black boxes, and despite recent efforts, the understanding of various aspects of the image synthesis process, e.g., the origin of stochastic features, is still lacking. The properties of the latent space are also poorly understood, and the commonly demonstrated latent space interpolations provide no quantitative way to compare different generators against each other."
+
+
 # A Style-Based Generator Architecture for Generative Adversarial Networks
 
-An extension to the GAN architecture, Style-Based Generator Architecture for Generative Adversarial Networks, or StyleGAN, further worked on functionalities that were missing or needed to be improved in GAN:
+Today, GANs come in a variety of forms: ProGAN, DCGAN, CycleGAN, SAGAN… Out of so many GANs to choose from, StyleGAN proposes great changes to the original architecture, it generates high resolution images and allows the experimentation of coarse features (pose, face shape) to fine details (hair color) to generate artificial faces. This is done using a mapping network: mapping points in the latent space to an intermediate latent space, where the generator can control the style at each point, and noise can be introduced as a source of variation to be displayed in the output images.
 
-\begin{displayquote}
-"Yet the generators continue to operate as black boxes, and despite recent efforts, the understanding of various aspects of the image synthesis process, e.g., the origin of stochastic features, is still lacking. The properties of the latent space are also poorly understood, and the commonly demonstrated latent space interpolations provide no quantitative way to compare different generators against each other."
-\end{displayquote}
+StyleGAN exploits the potential features of the ProGAN Generator multilayer network architecture to allow control of visual features. The higher the layer (and the higher the resolution), the greater the detail of the features it affects. At lower resolutions, greater will be the change in features, and coarser it looks in the image. Authors categorize the effects on features according to resolutions:
+1. Coarse resolutions (4x4 – 8x8): high-level aspects such as pose, general hair style, face shape, and eyeglasses.
+2. Middle resolutions (16x16 – 32x32): smaller scale facial features such as hair style, eyes open/closed.
+3. Fine resolutions (64x64 – 1024x1024): color scheme and microstructures.
 
-Today, GANs come in a variety of forms: ProGAN, DCGAN, CycleGAN, SAGAN… Out of so many GANs to choose from, StyleGAN proposes great changes to the original architecture, it generates high resolution images and allows the experimentation of coarse features (pose, face shape) to fine details (hair color) to generate artificial faces. This is done using a mapping network: mapping points in the latent space to an intermediate latent space, where the generator can control the style at each point, and noise can be introduced as a source of variation to be displayed in the output images, this being what we will experiment with.
+The properties introduced by StyleGAN are the following:
 
 ## Mapping network
 
-As mentioned before, this is the key variation in the GAN architecture introduced by StyleGAN. 
+The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values (latent vector) will be mapped to that feature. StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
+
+![image](https://user-images.githubusercontent.com/33078918/129505229-6a96b8cf-ebbb-4fc6-8b2f-bb05f0b7db7e.png)
 
 ![image](https://user-images.githubusercontent.com/33078918/129493753-5f2a1559-13bf-44f7-b9d1-755b4b8335b8.png)
 
-
+This is the key variation in the GAN architecture introduced by StyleGAN. The mapping network maps points in the latent space (input) to another latent space (output), which have the same size, the generator uses to control style at each resolution layer. It encodes the input vector into an intermediate vector whose different elements control different visual features. While a traditional generator feeds the latent code though the input layer only, StyleGAN first maps the input to an intermediate latent space W, which then controls the generator through adaptive instance normalization (AdaIN) at each convolution layer.
 
