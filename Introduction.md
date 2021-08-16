@@ -80,7 +80,7 @@ The properties introduced by StyleGAN are the following:
 
 ![image](https://user-images.githubusercontent.com/33078918/129618044-70102097-035c-441c-9d10-421a98364c50.png)
 
-The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. The traditional GAN doesn’t allow for control over finer styling of the image because it follows its own distribution. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values will be mapped to that feature. The only control a user has over the visual features it is changing the input value (latent vector z, as seen in the image above) and obtaining a different generated image. StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
+The ability to control visual features is very difficult in any GAN architecture because it greatly depends on the training dataset. The traditional GAN doesn’t allow for control over finer styling of the image because it follows its own distribution. For example, if the dataset has a major number of facial images with red hair, then there is a great probability that input values will be mapped to that feature. The only control a user has over the visual features it is changing the input value (latent vector z, as seen in the image above) and obtaining a different generated image. Therefore, if the dataset contains a majority of males with short hair and females with long hair, changing the input to obtain females with short hair would result in a change in gender, because a male with short hair is most likely to be generated. In order to obtain more control over features and styles, StyleGAN introduces another network that allows them to be independent to the training dataset's probability distribution and generate an input vector whose elements are not correlated to the dataset's features. 
 
 ![image](https://user-images.githubusercontent.com/33078918/129505229-6a96b8cf-ebbb-4fc6-8b2f-bb05f0b7db7e.png)
 
@@ -90,10 +90,10 @@ This is the key variation in the GAN architecture introduced by StyleGAN. The ma
 
 ![image](https://user-images.githubusercontent.com/33078918/129593569-2ac03aac-29af-4b43-b0e4-5d7355a27542.png)
 
-The synthesis network works like a decoder: it converts the information obtained from the mapping network to the generated image, this being the actual output of the Generator network. At the above image 
+The synthesis network works like a decoder: it converts the information obtained from the mapping network to the generated image, this being the actual output of the Generator network. At the above image the letter A can be seen as a layer from the mapping network to the synthesis network. This refers to the learned affine transform: it transforms the intermediate vector W into a scale and bias for each channel of the convolutional layer. It specializes w to styles y = (y_s, y_b) that control adaptive instance normalization (AdaIN). Then the scale (y_s) and bias (y_b) shift each channel of the convolutional output and a visual representation of the information (y or style) from vector W can be obtained. Before the transformation takes place, each feature map x_i or channel is normalized separately.
 
 ![image](https://user-images.githubusercontent.com/33078918/129616508-654fc831-5b7c-46e6-8674-f3894c138508.png)
 
-The AdaIN module is used in each resolution layer to define the visual representation of the features from the mapping network. It is a normalization method that aligns the mean and variance of the content features with those of the style features. 
+To have a look of what the AdaIN module does, as seen on the picture above, it receives a content input (b) and a style input (a), and aligns the channel-wise mean and variance of (b) to match those of (a). It adaptively computes the affine parameters from the style input using the formula shown in the previous image.
 
 
