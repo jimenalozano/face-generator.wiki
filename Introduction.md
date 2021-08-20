@@ -113,3 +113,9 @@ StyleGAN employs mixing regularization to decorrelate neighboring styles and ena
 As a result, multiple images can be combined in a coherent way. Combining two images i1 and i2, the result takes some features from i1 and the rest of the features from i2. For example, the figure below presents examples of images synthesized by mixing two latent codes at various scales. It can be seen that each subset of styles controls meaningful high-level attributes of the image.
 
 ![image](https://user-images.githubusercontent.com/33078918/129631447-b17994d6-b68b-4998-90f7-7d02192c285d.png)
+
+# Analyzing and Improving the Image Quality of StyleGAN
+
+A second version of StyleGAN includes changes to the architecture. 
+
+## 
