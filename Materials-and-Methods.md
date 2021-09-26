@@ -27,7 +27,7 @@ Another software requirement is the use of both Linux or Windows, but Linux is s
 
 # Solution Design
 
-Our solution consists of developing an application that is hosted in the ITBA Titan GPU, where the StyleGAN environment is set and the training of the network and generation of results can be obtained. This application will be an API Rest that will serve as an interface to the methods that can be used from StyleGAN2, using it as a library, with a fixed pre trained network. For the laboratory, another application will be developed in order to have a layer of usability more appealing to the researchers at the lab. These two application will work together, the front application consuming the StyleGAN API, and ultimately the user will only see and use the front application at the lab.
+Our solution consists of developing a web application that is hosted in the ITBA Titan GPU, where the StyleGAN environment is set and the training of the network and generation of results can be obtained via HTTP requests. This web application will be an API Rest that will serve as an interface to the methods that can be used from StyleGAN2, using it as a library, with a fixed pre trained network. For the laboratory, another application will be developed in order to have a layer of usability more appealing to the researchers at the lab. These two application will work together, the front application consuming the StyleGAN API, and ultimately the user will only see and use the front application at the lab.
 
 The following architecture illustrates how the application flow works:
 
@@ -41,5 +41,20 @@ From StyleGAN2's public repository at Github, the repository is downloaded and u
 * generate_transition: receives the seed corresponding to the original face, the starting point of the transition, and the seed corresponding to the destination face, to which the transition will be directed. It also receives a speed scalar and a number of faces to generate in the transition. With these two parameters, the steps in the transition are defined:
 `step = (seed_to - seed_from) * speed / qty`
 
+A service layer was programmed for the web application to consume. It instantiates the Generator and the database, to persist the generated faces using the seed the Generator used, and associating them with an identification number, that will be returned to the user to ID the faces and later make the transitions with the Generator. 
 
+## SQLite
+
+The database is an in-memory database using a SQL motor called SQLite3. This reduces latency in accessing the database, as it is part of the application instead of using a server-client database hosted outside the application's environment. As mentioned above, it contains a table that associates an ID with a Seed as columns, to persist as a row every face generated with the seed as a unique long number, and the ID as a primary key. When a face is identified, the seed can be consulted by connecting to the database, and later mapped in the latent space using the Generator's methods. 
+
+## Flask and Gunicorn
+
+Flask is a Python framework used for web applications. Using Flask, an API Rest was developed with endpoints that use the Generator Service. The following endpoints are declared:
+
+* GET `/faces`: to obtain the ids of the generated faces stored in the database.
+* POST `/faces?id={id}`: to generate the face of the given `id` and saved in the results folder.
+* POST `/faces?amount={amount}`: to generate a random `amount` of faces and save them in the results folder.
+* POST `/faces?amount={amount}&id1={id1}&id2={id2}&speed={speed}`: to generate a transition from the face of `id1` to the face of `id2`, using speed and amount as the parameters needed for the transition. `id2` is an optional parameter, which in case it is not given, a random face will be chosen to direct the transition to. 
+
+Although Flask is a great framework to declare the endpoints needed for the API, it is not a web server. For those purposes we used Gunicorn, in order to receive the HTTP requests and use the Flask API. It can be argued that Flask contains a default WSGI (Web Server Gateway Interface): Werkzeug's development WSGI server. However, this development server is not intended for use in production. It is not designed to be particularly efficient, stable, or secure, and it does not support all the possible features of a HTTP server, needed to use in production. The Werkzeug development server was replaced with a production-ready WSGI server such as Gunicorn. Once the Gunicorn server is running, the front application can make all the requests specified above. 
 
