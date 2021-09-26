@@ -39,7 +39,6 @@ From StyleGAN2's public repository at Github, the repository is downloaded and u
 
 * generate_random_images: receives as input the number of images to generate, and a random seed to generate those images from.
 * generate_transition: receives the seed corresponding to the original face, the starting point of the transition, and the seed corresponding to the destination face, to which the transition will be directed. It also receives a speed scalar and a number of faces to generate in the transition. With these two parameters, the steps in the transition are defined:
-
 `step = (seed_to - seed_from) * speed / qty`
 
 
